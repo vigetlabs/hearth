@@ -166,6 +166,16 @@ just dsl
 
 ## Local Development Testing 
 
+### Dependency Security Audits
+
+Audit API gems for known security vulnerabilities from the `api` directory:
+
+```
+bin/bundler-audit check --update
+```
+
+Audits also run on pull requests, pushes to `main`, and weekly in GitHub Actions. Application-specific exceptions can be documented in `api/config/bundler-audit.yml`.
+
 ### Action Cable Testing
 
 This project uses Action Cable to enable live synchronization with calendar events. Due to the nature of web sockets requiring other external users performing the intended action in order to accurately determine whether or not a web socket feature is correctly working, it can be difficult to test the current local implementation without pushing to some public staging server. To solve this, the local development environment supports setting up public [Cloudflare Tunnels](https://developers.cloudflare.com/tunnel/) to allow other users to access the development environment. This will provide the correct environment to enable multiple external users to test web socket feature functionality.
