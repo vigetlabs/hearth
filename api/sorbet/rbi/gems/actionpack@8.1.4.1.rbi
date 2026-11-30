@@ -4332,7 +4332,7 @@ module ActionController::HttpAuthentication::Token
   def params_array_from(raw_params); end
 
   # This method takes an authorization body and splits up the key-value pairs by
-  # the standardized `:`, `;`, or `\t` delimiters defined in
+  # the standardized `,`, `;`, or `\t` delimiters defined in
   # `AUTHN_PAIR_DELIMITERS`.
   #
   # pkg:gem/actionpack#lib/action_controller/metal/http_authentication.rb:519
@@ -4554,7 +4554,7 @@ class ActionController::InvalidParameterKey < ::ArgumentError; end
 #     end
 #
 # There are a few caveats with this module. You **cannot** write headers after
-# the response has been committed (Response#committed? will return truthy).
+# the response has been committed (`Response#committed?` will return truthy).
 # Calling `write` or `close` on the response stream will cause the response
 # object to be committed. Make sure all headers are set before calling write or
 # close on your stream.
@@ -4577,7 +4577,8 @@ class ActionController::InvalidParameterKey < ::ArgumentError; end
 #
 #     def stream
 #       response.headers["Content-Type"] = "text/event-stream"
-#       response.headers["Last-Modified"] = Time.now.httpdate # Add this line if your Rack version is 2.2.x
+#       # Add this line if your Rack version is 2.2.x
+#       response.headers["Last-Modified"] = Time.now.httpdate
 #       ...
 #     end
 #
@@ -4589,26 +4590,27 @@ class ActionController::InvalidParameterKey < ::ArgumentError; end
 # You can configure which execution state keys should be excluded from being shared
 # using the `config.action_controller.live_streaming_excluded_keys` configuration:
 #
-#   # config/application.rb
-#   config.action_controller.live_streaming_excluded_keys = [:active_record_connected_to_stack]
+#     # config/application.rb
+#     config.action_controller.live_streaming_excluded_keys =
+#       [:active_record_connected_to_stack]
 #
 # This is useful when using ActionController::Live inside a `connected_to` block. For example,
 # if the parent request is reading from a replica using `connected_to(role: :reading)`, you may
 # want the streaming thread to use its own connection context instead of inheriting the read-only
 # context:
 #
-#   # Without configuration, streaming thread inherits read-only connection
-#   ActiveRecord::Base.connected_to(role: :reading) do
-#     @posts = Post.all
-#     render stream: true # Streaming thread cannot write to database
-#   end
+#     # Without configuration, streaming thread inherits read-only connection
+#     ActiveRecord::Base.connected_to(role: :reading) do
+#       @posts = Post.all
+#       render stream: true # Streaming thread cannot write to database
+#     end
 #
-#   # With configuration, streaming thread gets fresh connection context
-#   # config.action_controller.live_streaming_excluded_keys = [:active_record_connected_to_stack]
-#   ActiveRecord::Base.connected_to(role: :reading) do
-#     @posts = Post.all
-#     render stream: true # Streaming thread can write to database if needed
-#   end
+#     # With configuration, streaming thread gets fresh connection context
+#     # config.action_controller.live_streaming_excluded_keys = [:active_record_connected_to_stack]
+#     ActiveRecord::Base.connected_to(role: :reading) do
+#       @posts = Post.all
+#       render stream: true # Streaming thread can write to database if needed
+#     end
 #
 # Common keys you might want to exclude:
 # - `:active_record_connected_to_stack` - Database connection routing and roles
@@ -4616,7 +4618,7 @@ class ActionController::InvalidParameterKey < ::ArgumentError; end
 #
 # By default, no keys are excluded to maintain backward compatibility.
 #
-# pkg:gem/actionpack#lib/action_controller/metal/live.rb:91
+# pkg:gem/actionpack#lib/action_controller/metal/live.rb:93
 module ActionController::Live
   extend ::ActiveSupport::Concern
   include GeneratedInstanceMethods
@@ -4626,13 +4628,13 @@ module ActionController::Live
 
   # Ensure we clean up any thread locals we copied so that the thread can reused.
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:413
+  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:423
   def clean_up_thread_locals(*args); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:94
+  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:96
   def live_streaming_excluded_keys; end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:94
+  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:96
   def live_streaming_excluded_keys=(val); end
 
   # Spawn a new thread to serve up the controller in. This is to get around the
@@ -4640,13 +4642,13 @@ module ActionController::Live
   # data from the response bodies. Nobody should call this method except in Rails
   # internals. Seriously!
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:404
+  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:414
   def new_controller_thread; end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:307
+  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:317
   def process(name); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:352
+  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:362
   def response_body=(body); end
 
   # Sends a stream to the browser, which is helpful when you're generating exports
@@ -4675,12 +4677,12 @@ module ActionController::Live
   #       end
   #     end
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:382
+  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:392
   def send_stream(filename:, disposition: T.unsafe(nil), type: T.unsafe(nil)); end
 
   private
 
-  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:421
+  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:431
   def log_error(exception); end
 
   # Because of the above, we need to prevent the clearing of thread locals, since
@@ -4698,13 +4700,13 @@ module ActionController::Live
   def original_new_controller_thread; end
 
   class << self
-    # pkg:gem/actionpack#lib/action_controller/metal/live.rb:94
+    # pkg:gem/actionpack#lib/action_controller/metal/live.rb:96
     def live_streaming_excluded_keys; end
 
-    # pkg:gem/actionpack#lib/action_controller/metal/live.rb:94
+    # pkg:gem/actionpack#lib/action_controller/metal/live.rb:96
     def live_streaming_excluded_keys=(val); end
 
-    # pkg:gem/actionpack#lib/action_controller/metal/live.rb:417
+    # pkg:gem/actionpack#lib/action_controller/metal/live.rb:427
     def live_thread_pool_executor; end
   end
 
@@ -4717,11 +4719,11 @@ module ActionController::Live
   module GeneratedInstanceMethods; end
 end
 
-# pkg:gem/actionpack#lib/action_controller/metal/live.rb:193
+# pkg:gem/actionpack#lib/action_controller/metal/live.rb:195
 class ActionController::Live::Buffer < ::ActionDispatch::Response::Buffer
   include ::MonitorMixin
 
-  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:208
+  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:210
   def initialize(response); end
 
   # Inform the producer/writing thread that the client has disconnected; the
@@ -4729,18 +4731,18 @@ class ActionController::Live::Buffer < ::ActionDispatch::Response::Buffer
   #
   # See also #close.
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:256
+  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:264
   def abort; end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:275
+  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:285
   def call_on_error; end
 
-  # Write a 'close' event to the buffer; the producer/writing thread uses this to
-  # notify us that it's finished supplying content.
+  # Close the buffer; the producer/writing thread uses this to notify us that
+  # it's finished supplying content.
   #
   # See also #abort.
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:244
+  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:252
   def close; end
 
   # Is the client still connected and waiting for content?
@@ -4748,7 +4750,7 @@ class ActionController::Live::Buffer < ::ActionDispatch::Response::Buffer
   # The result of calling `write` when this is `false` is determined by
   # `ignore_disconnect`.
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:267
+  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:277
   def connected?; end
 
   # Ignore that the client has disconnected.
@@ -4757,7 +4759,7 @@ class ActionController::Live::Buffer < ::ActionDispatch::Response::Buffer
   # result in the written content being silently discarded. If this value is
   # `false` (the default), a ClientDisconnected exception will be raised.
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:206
+  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:208
   def ignore_disconnect; end
 
   # Ignore that the client has disconnected.
@@ -4766,54 +4768,54 @@ class ActionController::Live::Buffer < ::ActionDispatch::Response::Buffer
   # result in the written content being silently discarded. If this value is
   # `false` (the default), a ClientDisconnected exception will be raised.
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:206
+  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:208
   def ignore_disconnect=(_arg0); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:271
+  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:281
   def on_error(&block); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:216
+  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:218
   def write(string); end
 
   # Same as `write` but automatically include a newline at the end of the string.
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:236
+  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:244
   def writeln(string); end
 
   private
 
-  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:286
+  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:296
   def build_queue(queue_size); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:280
+  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:290
   def each_chunk(&block); end
 
   class << self
-    # pkg:gem/actionpack#lib/action_controller/metal/live.rb:197
+    # pkg:gem/actionpack#lib/action_controller/metal/live.rb:199
     def queue_size; end
 
-    # pkg:gem/actionpack#lib/action_controller/metal/live.rb:197
+    # pkg:gem/actionpack#lib/action_controller/metal/live.rb:199
     def queue_size=(_arg0); end
   end
 end
 
-# pkg:gem/actionpack#lib/action_controller/metal/live.rb:100
+# pkg:gem/actionpack#lib/action_controller/metal/live.rb:102
 module ActionController::Live::ClassMethods
-  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:101
+  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:103
   def make_response!(request); end
 end
 
-# pkg:gem/actionpack#lib/action_controller/metal/live.rb:190
+# pkg:gem/actionpack#lib/action_controller/metal/live.rb:192
 class ActionController::Live::ClientDisconnected < ::RuntimeError; end
 
-# pkg:gem/actionpack#lib/action_controller/metal/live.rb:291
+# pkg:gem/actionpack#lib/action_controller/metal/live.rb:301
 class ActionController::Live::Response < ::ActionDispatch::Response
   private
 
-  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:293
+  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:303
   def before_committed; end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:300
+  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:310
   def build_buffer(response, body); end
 end
 
@@ -4856,24 +4858,24 @@ end
 # Note: SSEs are not currently supported by IE. However, they are supported by
 # Chrome, Firefox, Opera, and Safari.
 #
-# pkg:gem/actionpack#lib/action_controller/metal/live.rb:153
+# pkg:gem/actionpack#lib/action_controller/metal/live.rb:155
 class ActionController::Live::SSE
-  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:156
+  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:158
   def initialize(stream, options = T.unsafe(nil)); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:161
+  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:163
   def close; end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:165
+  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:167
   def write(object, options = T.unsafe(nil)); end
 
   private
 
-  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:175
+  # pkg:gem/actionpack#lib/action_controller/metal/live.rb:177
   def perform_write(json, options); end
 end
 
-# pkg:gem/actionpack#lib/action_controller/metal/live.rb:154
+# pkg:gem/actionpack#lib/action_controller/metal/live.rb:156
 ActionController::Live::SSE::PERMITTED_OPTIONS = T.let(T.unsafe(nil), Array)
 
 # pkg:gem/actionpack#lib/action_controller/test_case.rb:184
@@ -5753,7 +5755,7 @@ end
 #
 #     params = ActionController::Parameters.new(a: "123", b: "456")
 #     params.permit(:c)
-#     # => ActionController::UnpermittedParameters: found unpermitted keys: a, b
+#     # => ActionController::UnpermittedParameters: found unpermitted parameters: :a, :b
 #
 # Please note that these options *are not thread-safe*. In a multi-threaded
 # environment they should only be set once at boot-time and never mutated at
@@ -5787,13 +5789,13 @@ class ActionController::Parameters
   #     params.permitted?  # => true
   #     Person.new(params) # => #<Person id: nil, name: "Francesco">
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:287
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:286
   def initialize(parameters = T.unsafe(nil), logging_context = T.unsafe(nil)); end
 
   # Returns true if another `Parameters` object contains the same content and
   # permitted flag.
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:301
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:300
   def ==(other); end
 
   # Returns a parameter for the given `key`. If not found, returns `nil`.
@@ -5802,46 +5804,46 @@ class ActionController::Parameters
   #     params[:person] # => #<ActionController::Parameters {"name"=>"Francesco"} permitted: false>
   #     params[:none]   # => nil
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:797
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:805
   def [](key); end
 
   # Assigns a value to a given `key`. The given key may still get filtered out
   # when #permit is called.
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:803
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:811
   def []=(key, value); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:263
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:262
   def always_permitted_parameters; end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:263
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:262
   def always_permitted_parameters=(val); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:250
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:249
   def as_json(*_arg0, **_arg1, &_arg2); end
 
   # Returns a new `ActionController::Parameters` instance with `nil` values
   # removed.
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:974
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:982
   def compact; end
 
   # Removes all `nil` values in place and returns `self`, or `nil` if no changes
   # were made.
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:980
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:988
   def compact!; end
 
   # Returns a new `ActionController::Parameters` instance without the blank
   # values. Uses Object#blank? for determining if a value is blank.
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:986
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:994
   def compact_blank; end
 
   # Removes all blank values in place and returns self. Uses Object#blank? for
   # determining if a value is blank.
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:992
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1000
   def compact_blank!; end
 
   # Attribute that keeps track of converted arrays, if any, to avoid double
@@ -5852,30 +5854,30 @@ class ActionController::Parameters
   # that converts values. Also, we are not going to build a new array object per
   # fetch.
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:435
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:443
   def converted_arrays; end
 
   # Returns a duplicate `ActionController::Parameters` instance with the same
   # permitted parameters.
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1092
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1100
   def deep_dup; end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1027
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1035
   def deep_merge?(other_hash); end
 
   # Returns a new `ActionController::Parameters` instance with the results of
   # running `block` once for every key. This includes the keys from the root hash
   # and from all nested hashes and arrays. The values are unchanged.
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:924
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:932
   def deep_transform_keys(&block); end
 
   # Returns the same `ActionController::Parameters` instance with changed keys.
   # This includes the keys from the root hash and from all nested hashes and
   # arrays. The values are unchanged.
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:933
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:941
   def deep_transform_keys!(&block); end
 
   # Deletes a key-value pair from `Parameters` and returns the value. If `key` is
@@ -5883,10 +5885,10 @@ class ActionController::Parameters
   # returns the result). This method is similar to #extract!, which returns the
   # corresponding `ActionController::Parameters` object.
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:942
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:950
   def delete(key, &block); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:970
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:978
   def delete_if(&block); end
 
   # Extracts the nested parameter from the given `keys` by calling `dig` at each
@@ -5899,34 +5901,37 @@ class ActionController::Parameters
   #     params2 = ActionController::Parameters.new(foo: [10, 11, 12])
   #     params2.dig(:foo, 1) # => 11
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:841
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:849
   def dig(*keys); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:410
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:409
   def each(&block); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:250
-  def each_key(*_arg0, **_arg1, &_arg2); end
+  # Calls block once for each key in the parameters, passing the key. If no block
+  # is given, an enumerator is returned instead.
+  #
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:424
+  def each_key(&block); end
 
   # Convert all hashes in values into parameters, then yield each pair in the same
   # way as `Hash#each_pair`.
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:402
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:401
   def each_pair(&block); end
 
   # Convert all hashes in values into parameters, then yield each value in the
   # same way as `Hash#each_value`.
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:414
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:413
   def each_value(&block); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:250
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:249
   def empty?(*_arg0, **_arg1, &_arg2); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1086
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1094
   def encode_with(coder); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:309
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:308
   def eql?(other); end
 
   # Returns a new `ActionController::Parameters` instance that filters out the
@@ -5936,10 +5941,10 @@ class ActionController::Parameters
   #     params.except(:a, :b) # => #<ActionController::Parameters {"c"=>3} permitted: false>
   #     params.except(:d)     # => #<ActionController::Parameters {"a"=>1, "b"=>2, "c"=>3} permitted: false>
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:869
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:877
   def except(*keys); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:250
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:249
   def exclude?(*_arg0, **_arg1, &_arg2); end
 
   # `expect` is the preferred way to require and permit parameters.
@@ -6042,7 +6047,7 @@ class ActionController::Parameters
   #     permitted.is_a?(Array)    # => true
   #     permitted.size            # => 2
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:772
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:780
   def expect(*filters); end
 
   # Same as `expect`, but raises an `ActionController::ExpectedParameterMissing`
@@ -6052,7 +6057,7 @@ class ActionController::Parameters
   # internal API where incorrectly formatted params would indicate a bug
   # in a client library that should be fixed.
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:786
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:794
   def expect!(*filters); end
 
   # Removes and returns the key/value pairs matching the given keys.
@@ -6061,7 +6066,7 @@ class ActionController::Parameters
   #     params.extract!(:a, :b) # => #<ActionController::Parameters {"a"=>1, "b"=>2} permitted: false>
   #     params                  # => #<ActionController::Parameters {"c"=>3} permitted: false>
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:879
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:887
   def extract!(*keys); end
 
   # Returns parameter value for the given `key` separated by `delimiter`.
@@ -6077,7 +6082,7 @@ class ActionController::Parameters
   #     params = ActionController::Parameters.new(tags: "ruby,rails,,web")
   #     params.extract_value(:tags, delimiter: ",") # => ["ruby", "rails", "", "web"]
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1110
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1118
   def extract_value(key, delimiter: T.unsafe(nil)); end
 
   # Returns a parameter for the given `key`. If the `key` can't be found, there
@@ -6094,45 +6099,45 @@ class ActionController::Parameters
   #     params.fetch(:none, "Francesco")    # => "Francesco"
   #     params.fetch(:none) { "Francesco" } # => "Francesco"
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:820
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:828
   def fetch(key, *args); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:253
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:252
   def has_key?(*_arg0, **_arg1, &_arg2); end
 
   # Returns true if the given value is present for some key in the parameters.
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:997
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1005
   def has_value?(value); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:315
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:314
   def hash; end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:250
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:249
   def include?(*_arg0, **_arg1, &_arg2); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1068
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1076
   def init_with(coder); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1055
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1063
   def inspect; end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:957
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:965
   def keep_if(&block); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:254
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:253
   def key?(*_arg0, **_arg1, &_arg2); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:250
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:249
   def keys(*_arg0, **_arg1, &_arg2); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:255
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:254
   def member?(*_arg0, **_arg1, &_arg2); end
 
   # Returns a new `ActionController::Parameters` instance with all keys from
   # `other_hash` merged into current hash.
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1011
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1019
   def merge(other_hash); end
 
   # :call-seq: merge!(other_hash)
@@ -6140,7 +6145,7 @@ class ActionController::Parameters
   # Returns the current `ActionController::Parameters` instance with `other_hash`
   # merged into current hash.
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1022
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1030
   def merge!(other_hash, &block); end
 
   # Returns a new `ActionController::Parameters` instance that includes only the
@@ -6281,7 +6286,7 @@ class ActionController::Parameters
   #     params.permit(person: { '0': [:email], '1': [:phone]}).to_h
   #     # => {"person"=>{"0"=>{"email"=>"none@test.com"}, "1"=>{"phone"=>"555-6789"}}}
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:668
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:676
   def permit(*filters); end
 
   # Sets the `permitted` attribute to `true`. This can be used to pass mass
@@ -6297,7 +6302,7 @@ class ActionController::Parameters
   #     params.permitted?  # => true
   #     Person.new(params) # => #<Person id: nil, name: "Francesco">
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:461
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:469
   def permit!; end
 
   # Returns `true` if the parameter is permitted, `false` otherwise.
@@ -6307,18 +6312,18 @@ class ActionController::Parameters
   #     params.permit!
   #     params.permitted? # => true
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:445
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:453
   def permitted?; end
 
   # Returns a new `ActionController::Parameters` instance with items that the
   # block evaluates to true removed.
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:961
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:969
   def reject(&block); end
 
   # Removes items that the block evaluates to true and returns self.
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:966
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:974
   def reject!(&block); end
 
   # This method accepts both a single key and an array of keys.
@@ -6368,33 +6373,33 @@ class ActionController::Parameters
   #       params.expect(person: :name).require(:name)
   #     end
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:519
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:527
   def require(key); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:529
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:537
   def required(key); end
 
   # Returns a new `ActionController::Parameters` instance with all keys from
   # current hash merged into `other_hash`.
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1033
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1041
   def reverse_merge(other_hash); end
 
   # Returns the current `ActionController::Parameters` instance with current hash
   # merged into `other_hash`.
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1042
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1050
   def reverse_merge!(other_hash); end
 
   # Returns a new `ActionController::Parameters` instance with only items that the
   # block evaluates to true.
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:948
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:956
   def select(&block); end
 
   # Equivalent to Hash#keep_if, but returns `nil` if no changes were made.
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:953
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:961
   def select!(&block); end
 
   # Returns a new `ActionController::Parameters` instance that includes only the
@@ -6404,20 +6409,20 @@ class ActionController::Parameters
   #     params.slice(:a, :b) # => #<ActionController::Parameters {"a"=>1, "b"=>2} permitted: false>
   #     params.slice(:d)     # => #<ActionController::Parameters {} permitted: false>
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:852
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:860
   def slice(*keys); end
 
   # Returns the current `ActionController::Parameters` instance which contains
   # only the given `keys`.
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:858
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:866
   def slice!(*keys); end
 
   # This is required by ActiveModel attribute assignment, so that user can pass
   # `Parameters` to a mass assignment methods in a model. It should not matter as
   # we are using `HashWithIndifferentAccess` internally.
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1051
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1059
   def stringify_keys; end
 
   # Returns a safe ActiveSupport::HashWithIndifferentAccess representation of the
@@ -6433,7 +6438,7 @@ class ActionController::Parameters
   #     safe_params = params.permit(:name)
   #     safe_params.to_h # => {"name"=>"Senjougahara Hitagi"}
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:331
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:330
   def to_h(&block); end
 
   # Returns a safe `Hash` representation of the parameters with all unpermitted
@@ -6449,10 +6454,10 @@ class ActionController::Parameters
   #     safe_params = params.permit(:name)
   #     safe_params.to_hash # => {"name"=>"Senjougahara Hitagi"}
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:351
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:350
   def to_hash; end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:384
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:383
   def to_param(*args); end
 
   # Returns a string representation of the receiver suitable for use as a URL
@@ -6482,10 +6487,10 @@ class ActionController::Parameters
   # The string pairs `"key=value"` that conform the query string are sorted
   # lexicographically in ascending order.
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:381
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:380
   def to_query(*args); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:250
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:249
   def to_s(*_arg0, **_arg1, &_arg2); end
 
   # Returns an unsafe, unfiltered ActiveSupport::HashWithIndifferentAccess
@@ -6498,22 +6503,22 @@ class ActionController::Parameters
   #     params.to_unsafe_h
   #     # => {"name"=>"Senjougahara Hitagi", "oddity" => "Heavy stone crab"}
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:395
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:394
   def to_unsafe_h; end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:398
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:397
   def to_unsafe_hash; end
 
   # Returns a new `ActionController::Parameters` instance with the results of
   # running `block` once for every key. The values are unchanged.
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:906
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:914
   def transform_keys(&block); end
 
   # Performs keys transformation and returns the altered
   # `ActionController::Parameters` instance.
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:915
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:923
   def transform_keys!(&block); end
 
   # Returns a new `ActionController::Parameters` instance with the results of
@@ -6523,63 +6528,63 @@ class ActionController::Parameters
   #     params.transform_values { |x| x * 2 }
   #     # => #<ActionController::Parameters {"a"=>2, "b"=>4, "c"=>6} permitted: false>
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:889
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:897
   def transform_values; end
 
   # Performs values transformation and returns the altered
   # `ActionController::Parameters` instance.
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:898
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:906
   def transform_values!; end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1001
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1009
   def value?(value); end
 
   # Returns a new array of the values of the parameters.
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:424
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:432
   def values; end
 
   # Returns values that were assigned to the given `keys`. Note that all the
   # `Hash` objects will be converted to `ActionController::Parameters`.
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1005
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1013
   def values_at(*keys); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1038
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1046
   def with_defaults(other_hash); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1046
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1054
   def with_defaults!(other_hash); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:872
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:880
   def without(*keys); end
 
   protected
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1123
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1131
   def each_nested_attribute; end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1119
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1127
   def nested_attributes?; end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1115
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1123
   def parameters; end
 
   # Filters self and optionally checks for unpermitted keys
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1130
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1138
   def permit_filters(filters, on_unpermitted: T.unsafe(nil), explicit_arrays: T.unsafe(nil)); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1117
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1125
   def permitted=(_arg0); end
 
   private
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1192
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1200
   def _deep_transform_keys_in_object(object, &block); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1211
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1219
   def _deep_transform_keys_in_object!(object, &block); end
 
   # When an array is expected, you must specify an array explicitly
@@ -6600,57 +6605,57 @@ class ActionController::Parameters
   #
   #     { pies: { flavor: "cherry" } }
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1256
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1264
   def array_filter?(filter); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1172
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1180
   def convert_hashes_to_parameters(key, value); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1156
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1164
   def convert_parameters_to_hashes(value, using, &block); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1178
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1186
   def convert_value_to_parameters(value); end
 
   # Called when an explicit array filter is encountered.
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1261
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1269
   def each_array_element(object, filter, &block); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1349
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1357
   def hash_filter(params, filter, on_unpermitted: T.unsafe(nil), explicit_arrays: T.unsafe(nil)); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1434
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1442
   def initialize_copy(source); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1150
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1158
   def new_instance_with_inherited_permitted_status(hash); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1343
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1351
   def non_scalar?(value); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1417
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1425
   def permit_any_in_array(array); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1400
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1408
   def permit_any_in_parameters(params); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1379
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1387
   def permit_array_of_hashes(value, filter, on_unpermitted:, explicit_arrays:); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1375
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1383
   def permit_array_of_scalars(value); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1385
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1393
   def permit_hash(value, filter, on_unpermitted:, explicit_arrays:); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1395
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1403
   def permit_hash_or_array(value, filter, on_unpermitted:, explicit_arrays:); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1361
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1369
   def permit_value(value, filter, on_unpermitted:, explicit_arrays:); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1314
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1322
   def permitted_scalar?(value); end
 
   # Adds existing keys to the params if their values are scalar.
@@ -6664,16 +6669,16 @@ class ActionController::Parameters
   #
   #     puts params.keys # => ["zipcode"]
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1328
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1336
   def permitted_scalar_filter(params, permitted_key); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1232
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1240
   def specify_numeric_keys?(filter); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1286
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1294
   def unpermitted_keys(params); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1272
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1280
   def unpermitted_parameters!(params, on_unpermitted: T.unsafe(nil)); end
 
   class << self
@@ -6683,16 +6688,16 @@ class ActionController::Parameters
     # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:165
     def action_on_unpermitted_parameters=(val); end
 
-    # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:263
+    # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:262
     def always_permitted_parameters; end
 
-    # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:263
+    # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:262
     def always_permitted_parameters=(val); end
 
-    # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1059
+    # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1067
     def hook_into_yaml_loading; end
 
-    # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:266
+    # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:265
     def nested_attribute?(key, value); end
 
     # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:163
@@ -6703,10 +6708,10 @@ class ActionController::Parameters
   end
 end
 
-# pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1347
+# pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1355
 ActionController::Parameters::EMPTY_ARRAY = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1348
+# pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1356
 ActionController::Parameters::EMPTY_HASH = T.let(T.unsafe(nil), Hash)
 
 # This is a list of permitted scalar types that includes the ones supported in
@@ -6718,7 +6723,7 @@ ActionController::Parameters::EMPTY_HASH = T.let(T.unsafe(nil), Hash)
 # If you modify this collection please update the one in the #permit doc as
 # well.
 #
-# pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1298
+# pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1306
 ActionController::Parameters::PERMITTED_SCALAR_TYPES = T.let(T.unsafe(nil), Array)
 
 # # Action Controller Params Wrapper
@@ -7225,7 +7230,8 @@ module ActionController::Redirecting
   #     url_from("http://example.com/profile")  # => "http://example.com/profile"
   #     url_from("http://evil.com/profile")     # => nil
   #
-  # Subdomains are considered part of the host:
+  # Subdomains are included when comparing hosts. The hostname must match exactly
+  # for a redirect to be considered internal.
   #
   #     # If request.host is on https://example.com or https://app.example.com, you'd get:
   #     url_from("https://dev.example.com/profile") # => nil
@@ -7236,27 +7242,27 @@ module ActionController::Redirecting
   # `url_for(@post)`. However, #url_from is meant to take an external parameter to
   # verify as in `url_from(params[:redirect_url])`.
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/redirecting.rb:254
+  # pkg:gem/actionpack#lib/action_controller/metal/redirecting.rb:255
   def url_from(location); end
 
   private
 
-  # pkg:gem/actionpack#lib/action_controller/metal/redirecting.rb:260
+  # pkg:gem/actionpack#lib/action_controller/metal/redirecting.rb:261
   def _allow_other_host; end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/redirecting.rb:276
+  # pkg:gem/actionpack#lib/action_controller/metal/redirecting.rb:277
   def _enforce_open_redirect_protection(location, allow_other_host:); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/redirecting.rb:317
+  # pkg:gem/actionpack#lib/action_controller/metal/redirecting.rb:318
   def _ensure_url_is_http_header_safe(url); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/redirecting.rb:266
+  # pkg:gem/actionpack#lib/action_controller/metal/redirecting.rb:267
   def _extract_redirect_to_status(options, response_options); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/redirecting.rb:327
+  # pkg:gem/actionpack#lib/action_controller/metal/redirecting.rb:328
   def _handle_path_relative_redirect(url); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/redirecting.rb:304
+  # pkg:gem/actionpack#lib/action_controller/metal/redirecting.rb:305
   def _url_host_allowed?(url); end
 
   class << self
@@ -7752,15 +7758,15 @@ module ActionController::Rendering
 
   # Normalize both text and status options.
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/rendering.rb:233
+  # pkg:gem/actionpack#lib/action_controller/metal/rendering.rb:240
   def _normalize_options(options); end
 
-  # pkg:gem/actionpack#lib/action_controller/metal/rendering.rb:247
+  # pkg:gem/actionpack#lib/action_controller/metal/rendering.rb:254
   def _normalize_text(options); end
 
   # Process controller specific options, as status, content-type and location.
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/rendering.rb:256
+  # pkg:gem/actionpack#lib/action_controller/metal/rendering.rb:263
   def _process_options(options); end
 
   # pkg:gem/actionpack#lib/action_controller/metal/rendering.rb:202
@@ -8584,19 +8590,19 @@ end
 # See ActionController::Parameters.require, and
 # ActionController::Parameters.permit for more information.
 #
-# pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1508
+# pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1516
 module ActionController::StrongParameters
   # Returns a new ActionController::Parameters object that has been instantiated
   # with the `request.parameters`.
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1511
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1519
   def params; end
 
   # Assigns the given `value` to the `params` hash. If `value` is a Hash, this
   # will create an ActionController::Parameters object that has been instantiated
   # with the given `value` hash.
   #
-  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1526
+  # pkg:gem/actionpack#lib/action_controller/metal/strong_parameters.rb:1534
   def params=(value); end
 end
 
@@ -8645,6 +8651,16 @@ class ActionController::StructuredEventSubscriber < ::ActiveSupport::StructuredE
 
   # pkg:gem/actionpack#lib/action_controller/structured_event_subscriber.rb:100
   def fragment_cache(method_name, event); end
+
+  class << self
+    private
+
+    # pkg:gem/actionpack#lib/action_controller/structured_event_subscriber.rb:81
+    def __class_attr_debug_methods; end
+
+    # pkg:gem/actionpack#lib/action_controller/structured_event_subscriber.rb:81
+    def __class_attr_debug_methods=(new_value); end
+  end
 end
 
 # pkg:gem/actionpack#lib/action_controller/structured_event_subscriber.rb:5
@@ -10160,46 +10176,49 @@ ActionDispatch::ContentSecurityPolicy::Request::POLICY_REPORT_ONLY = T.let(T.uns
 #
 # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:195
 class ActionDispatch::Cookies
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:702
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:717
   def initialize(app); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:706
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:721
   def call(env); end
 end
 
 # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:201
 ActionDispatch::Cookies::AUTHENTICATED_ENCRYPTED_COOKIE_SALT = T.let(T.unsafe(nil), String)
 
-# pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:506
+# pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:514
 class ActionDispatch::Cookies::AbstractCookieJar
   include ::ActionDispatch::Cookies::ChainedCookieJars
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:509
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:517
   def initialize(parent_jar); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:513
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:521
   def [](name); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:525
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:533
   def []=(name, options); end
+
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:544
+  def upgraded(name); end
 
   protected
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:537
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:549
   def request; end
 
   private
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:555
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:567
   def commit(name, options); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:548
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:560
   def cookie_metadata(name, options); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:540
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:552
   def expiry_options(options); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:554
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:566
   def parse(name, data, purpose: T.unsafe(nil)); end
 end
 
@@ -10309,30 +10328,30 @@ class ActionDispatch::Cookies::CookieJar
 
   # Returns the value of the cookie by `name`, or `nil` if no such cookie exists.
   #
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:345
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:346
   def [](name); end
 
   # Sets the cookie named `name`. The second argument may be the cookie's value or
   # a hash of options as documented above.
   #
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:379
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:380
   def []=(name, options); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:441
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:449
   def always_write_cookie; end
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:441
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:449
   def always_write_cookie=(val); end
 
   # Removes all cookies on the client machine by calling `delete` for each cookie.
   #
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:425
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:427
   def clear(options = T.unsafe(nil)); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:334
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:335
   def commit!; end
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:332
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:333
   def committed?; end
 
   # Removes the cookie on the client machine by setting the value to an empty
@@ -10341,26 +10360,26 @@ class ActionDispatch::Cookies::CookieJar
   #
   # Returns the value of the cookie, or `nil` if the cookie does not exist.
   #
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:404
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:406
   def delete(name, options = T.unsafe(nil)); end
 
   # Whether the given cookie is to be deleted by this CookieJar. Like `[]=`, you
   # can pass in an options hash to test if a deletion applies to a specific
   # `:path`, `:domain` etc.
   #
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:418
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:420
   def deleted?(name, options = T.unsafe(nil)); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:340
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:341
   def each(&block); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:349
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:350
   def fetch(name, *args, &block); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:356
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:357
   def has_key?(name); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:353
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:354
   def key?(name); end
 
   # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:322
@@ -10368,37 +10387,40 @@ class ActionDispatch::Cookies::CookieJar
 
   # Returns the cookies as Hash.
   #
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:359
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:360
   def to_hash(*_arg0); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:373
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:374
   def to_header; end
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:361
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:362
   def update(other_hash); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:366
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:367
   def update_cookies_from_jar; end
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:429
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:431
+  def upgraded(name); end
+
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:435
   def write(response); end
 
   private
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:444
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:452
   def escape(string); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:452
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:460
   def handle_options(options); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:448
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:456
   def write_cookie?(cookie); end
 
   class << self
-    # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:441
+    # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:449
     def always_write_cookie; end
 
-    # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:441
+    # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:449
     def always_write_cookie=(val); end
 
     # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:316
@@ -10420,19 +10442,19 @@ ActionDispatch::Cookies::ENCRYPTED_COOKIE_SALT = T.let(T.unsafe(nil), String)
 # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:200
 ActionDispatch::Cookies::ENCRYPTED_SIGNED_COOKIE_SALT = T.let(T.unsafe(nil), String)
 
-# pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:650
+# pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:665
 class ActionDispatch::Cookies::EncryptedKeyRotatingCookieJar < ::ActionDispatch::Cookies::AbstractCookieJar
   include ::ActionDispatch::Cookies::SerializedCookieJars
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:653
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:668
   def initialize(parent_jar); end
 
   private
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:695
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:710
   def commit(name, options); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:687
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:702
   def parse(name, encrypted_message, purpose: T.unsafe(nil)); end
 end
 
@@ -10447,11 +10469,11 @@ ActionDispatch::Cookies::HTTP_HEADER = T.let(T.unsafe(nil), String)
 # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:213
 ActionDispatch::Cookies::MAX_COOKIE_SIZE = T.let(T.unsafe(nil), Integer)
 
-# pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:558
+# pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:570
 class ActionDispatch::Cookies::PermanentCookieJar < ::ActionDispatch::Cookies::AbstractCookieJar
   private
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:560
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:572
   def commit(name, options); end
 end
 
@@ -10464,47 +10486,47 @@ ActionDispatch::Cookies::SIGNED_COOKIE_DIGEST = T.let(T.unsafe(nil), String)
 # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:198
 ActionDispatch::Cookies::SIGNED_COOKIE_SALT = T.let(T.unsafe(nil), String)
 
-# pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:565
+# pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:577
 module ActionDispatch::Cookies::SerializedCookieJars
   protected
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:569
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:581
   def digest; end
 
   private
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:612
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:627
   def check_for_overflow!(name, options); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:608
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:623
   def commit(name, options); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:594
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:606
   def parse(name, dumped, force_reserialize: T.unsafe(nil), **_arg3); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:588
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:600
   def reserialize?(dumped); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:574
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:586
   def serializer; end
 end
 
-# pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:566
+# pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:578
 ActionDispatch::Cookies::SerializedCookieJars::SERIALIZER = ActiveSupport::MessageEncryptor::NullSerializer
 
-# pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:621
+# pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:636
 class ActionDispatch::Cookies::SignedKeyRotatingCookieJar < ::ActionDispatch::Cookies::AbstractCookieJar
   include ::ActionDispatch::Cookies::SerializedCookieJars
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:624
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:639
   def initialize(parent_jar); end
 
   private
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:643
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:658
   def commit(name, options); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:637
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/cookies.rb:652
   def parse(name, signed_message, purpose: T.unsafe(nil)); end
 end
 
@@ -11199,48 +11221,48 @@ end
 #
 # pkg:gem/actionpack#lib/action_dispatch/middleware/host_authorization.rb:22
 class ActionDispatch::HostAuthorization
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/host_authorization.rb:127
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/host_authorization.rb:128
   def initialize(app, hosts, exclude: T.unsafe(nil), response_app: T.unsafe(nil)); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/host_authorization.rb:135
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/host_authorization.rb:136
   def call(env); end
 
   private
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/host_authorization.rb:151
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/host_authorization.rb:152
   def blocked_hosts(request); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/host_authorization.rb:163
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/host_authorization.rb:164
   def excluded?(request); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/host_authorization.rb:167
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/host_authorization.rb:168
   def mark_as_authorized(request); end
 end
 
 # pkg:gem/actionpack#lib/action_dispatch/middleware/host_authorization.rb:23
 ActionDispatch::HostAuthorization::ALLOWED_HOSTS_IN_DEVELOPMENT = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/actionpack#lib/action_dispatch/middleware/host_authorization.rb:88
+# pkg:gem/actionpack#lib/action_dispatch/middleware/host_authorization.rb:89
 class ActionDispatch::HostAuthorization::DefaultResponseApp
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/host_authorization.rb:91
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/host_authorization.rb:92
   def call(env); end
 
   private
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/host_authorization.rb:122
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/host_authorization.rb:123
   def available_logger(request); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/host_authorization.rb:114
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/host_authorization.rb:115
   def log_error(request); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/host_authorization.rb:107
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/host_authorization.rb:108
   def response(format, body); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/host_authorization.rb:100
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/host_authorization.rb:101
   def response_body(request); end
 end
 
-# pkg:gem/actionpack#lib/action_dispatch/middleware/host_authorization.rb:89
+# pkg:gem/actionpack#lib/action_dispatch/middleware/host_authorization.rb:90
 ActionDispatch::HostAuthorization::DefaultResponseApp::RESPONSE_STATUS = T.let(T.unsafe(nil), Integer)
 
 # pkg:gem/actionpack#lib/action_dispatch/middleware/host_authorization.rb:26
@@ -11268,7 +11290,7 @@ class ActionDispatch::HostAuthorization::Permissions
 
   private
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/host_authorization.rb:83
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/host_authorization.rb:84
   def extract_hostname(host); end
 
   # pkg:gem/actionpack#lib/action_dispatch/middleware/host_authorization.rb:61
@@ -11297,10 +11319,10 @@ module ActionDispatch::Http::Cache; end
 
 # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:8
 module ActionDispatch::Http::Cache::Request
-  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:67
+  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:71
   def cache_control_directives; end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:32
+  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:36
   def etag_matches?(etag); end
 
   # Check response freshness (`Last-Modified` and `ETag`) against request
@@ -11310,19 +11332,19 @@ module ActionDispatch::Http::Cache::Request
   # `config.action_dispatch.strict_freshness`.
   # Reference: http://tools.ietf.org/html/rfc7232#section-6
   #
-  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:45
+  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:49
   def fresh?(response); end
 
   # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:14
   def if_modified_since; end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:20
+  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:24
   def if_none_match; end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:24
+  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:28
   def if_none_match_etags; end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:28
+  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:32
   def not_modified?(modified_at); end
 
   # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:12
@@ -11344,16 +11366,16 @@ end
 # providing methods to access various cache control directives
 # Reference: https://www.rfc-editor.org/rfc/rfc9111.html#name-request-directives
 #
-# pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:74
+# pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:78
 class ActionDispatch::Http::Cache::Request::CacheControlDirectives
-  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:75
+  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:79
   def initialize(cache_control_header); end
 
   # Returns the value of the max-age directive.
   # This directive indicates that the client is willing to accept a response
   # whose age is no greater than the specified number of seconds.
   #
-  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:118
+  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:122
   def max_age; end
 
   # Returns the value of the max-stale directive.
@@ -11361,44 +11383,44 @@ class ActionDispatch::Http::Cache::Request::CacheControlDirectives
   # When max-stale is present without a value, returns true (unlimited staleness).
   # When max-stale is not present, returns nil.
   #
-  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:124
+  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:128
   def max_stale; end
 
   # Returns true if max-stale directive is present (with or without a value)
   #
-  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:127
+  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:131
   def max_stale?; end
 
   # Returns true if max-stale directive is present without a value (unlimited staleness)
   #
-  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:132
+  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:136
   def max_stale_unlimited?; end
 
   # Returns the value of the min-fresh directive.
   # This directive indicates that the client is willing to accept a response
   # whose freshness lifetime is no less than its current age plus the specified time in seconds.
   #
-  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:139
+  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:143
   def min_fresh; end
 
   # Returns true if the no-cache directive is present.
   # This directive indicates that a cache must not use the response
   # to satisfy subsequent requests without successful validation on the origin server.
   #
-  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:98
+  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:102
   def no_cache?; end
 
   # Returns true if the no-store directive is present.
   # This directive indicates that a cache must not store any part of the
   # request or response.
   #
-  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:105
+  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:109
   def no_store?; end
 
   # Returns true if the no-transform directive is present.
   # This directive indicates that a cache or proxy must not transform the payload.
   #
-  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:111
+  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:115
   def no_transform?; end
 
   # Returns true if the only-if-cached directive is present.
@@ -11406,19 +11428,19 @@ class ActionDispatch::Http::Cache::Request::CacheControlDirectives
   # stored response. If a valid stored response is not available,
   # the server should respond with a 504 (Gateway Timeout) status.
   #
-  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:91
+  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:95
   def only_if_cached?; end
 
   # Returns the value of the stale-if-error directive.
   # This directive indicates that the client is willing to accept a stale response
   # if the check for a fresh one fails with an error for the specified number of seconds.
   #
-  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:144
+  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:148
   def stale_if_error; end
 
   private
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:147
+  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:151
   def parse_directives(header_value); end
 end
 
@@ -11428,18 +11450,18 @@ ActionDispatch::Http::Cache::Request::HTTP_IF_MODIFIED_SINCE = T.let(T.unsafe(ni
 # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:10
 ActionDispatch::Http::Cache::Request::HTTP_IF_NONE_MATCH = T.let(T.unsafe(nil), String)
 
-# pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:176
+# pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:180
 module ActionDispatch::Http::Cache::Response
-  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:177
+  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:181
   def cache_control; end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:193
+  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:197
   def date; end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:203
+  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:207
   def date=(utc_time); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:199
+  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:203
   def date?; end
 
   # This method sets a weak ETag validator on the response so browsers and proxies
@@ -11461,93 +11483,93 @@ module ActionDispatch::Http::Cache::Response
   # Weak ETags are what we almost always need, so they're the default. Check out
   # #strong_etag= to provide a strong ETag validator.
   #
-  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:225
+  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:229
   def etag=(weak_validators); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:237
+  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:241
   def etag?; end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:179
+  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:183
   def last_modified; end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:189
+  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:193
   def last_modified=(utc_time); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:185
+  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:189
   def last_modified?; end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:233
+  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:237
   def strong_etag=(strong_validators); end
 
   # True if an ETag is set, and it isn't a weak validator (not preceded with
   # `W/`).
   #
-  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:246
+  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:250
   def strong_etag?; end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:229
+  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:233
   def weak_etag=(weak_validators); end
 
   # True if an ETag is set, and it's a weak validator (preceded with `W/`).
   #
-  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:240
+  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:244
   def weak_etag?; end
 
   private
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:269
+  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:273
   def cache_control_headers; end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:263
+  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:267
   def cache_control_segments; end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:259
+  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:263
   def generate_strong_etag(validators); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:255
+  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:259
   def generate_weak_etag(validators); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:300
+  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:304
   def handle_conditional_get!; end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:309
+  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:313
   def merge_and_normalize_cache_control!(cache_control); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:287
+  # pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:291
   def prepare_cache_control!; end
 end
 
-# pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:251
+# pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:255
 ActionDispatch::Http::Cache::Response::DATE = T.let(T.unsafe(nil), String)
 
-# pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:291
+# pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:295
 ActionDispatch::Http::Cache::Response::DEFAULT_CACHE_CONTROL = T.let(T.unsafe(nil), String)
 
-# pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:297
+# pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:301
 ActionDispatch::Http::Cache::Response::IMMUTABLE = T.let(T.unsafe(nil), String)
 
-# pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:252
+# pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:256
 ActionDispatch::Http::Cache::Response::LAST_MODIFIED = T.let(T.unsafe(nil), String)
 
-# pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:296
+# pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:300
 ActionDispatch::Http::Cache::Response::MUST_REVALIDATE = T.let(T.unsafe(nil), String)
 
-# pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:298
+# pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:302
 ActionDispatch::Http::Cache::Response::MUST_UNDERSTAND = T.let(T.unsafe(nil), String)
 
-# pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:293
+# pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:297
 ActionDispatch::Http::Cache::Response::NO_CACHE = T.let(T.unsafe(nil), String)
 
-# pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:292
+# pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:296
 ActionDispatch::Http::Cache::Response::NO_STORE = T.let(T.unsafe(nil), String)
 
-# pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:295
+# pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:299
 ActionDispatch::Http::Cache::Response::PRIVATE = T.let(T.unsafe(nil), String)
 
-# pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:294
+# pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:298
 ActionDispatch::Http::Cache::Response::PUBLIC = T.let(T.unsafe(nil), String)
 
-# pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:253
+# pkg:gem/actionpack#lib/action_dispatch/http/cache.rb:257
 ActionDispatch::Http::Cache::Response::SPECIAL_KEYS = T.let(T.unsafe(nil), Set)
 
 # pkg:gem/actionpack#lib/action_dispatch/http/content_disposition.rb:7
@@ -11909,25 +11931,28 @@ module ActionDispatch::Http::MimeNegotiation
   # pkg:gem/actionpack#lib/action_dispatch/http/mime_negotiation.rb:137
   def variant=(variant); end
 
+  # pkg:gem/actionpack#lib/action_dispatch/http/mime_negotiation.rb:218
+  def vary_headers; end
+
   private
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/mime_negotiation.rb:238
+  # pkg:gem/actionpack#lib/action_dispatch/http/mime_negotiation.rb:248
   def format_from_path_extension; end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/mime_negotiation.rb:223
+  # pkg:gem/actionpack#lib/action_dispatch/http/mime_negotiation.rb:233
   def params_readable?; end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/mime_negotiation.rb:234
+  # pkg:gem/actionpack#lib/action_dispatch/http/mime_negotiation.rb:244
   def use_accept_header; end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/mime_negotiation.rb:229
+  # pkg:gem/actionpack#lib/action_dispatch/http/mime_negotiation.rb:239
   def valid_accept_header; end
 end
 
 # We use normal content negotiation unless you include **/** in your list, in
 # which case we assume you're a browser and send HTML.
 #
-# pkg:gem/actionpack#lib/action_dispatch/http/mime_negotiation.rb:221
+# pkg:gem/actionpack#lib/action_dispatch/http/mime_negotiation.rb:231
 ActionDispatch::Http::MimeNegotiation::BROWSER_LIKE_ACCEPTS = T.let(T.unsafe(nil), Regexp)
 
 # pkg:gem/actionpack#lib/action_dispatch/http/mime_negotiation.rb:12
@@ -13244,10 +13269,10 @@ class ActionDispatch::Journey::Formatter
   # pkg:gem/actionpack#lib/action_dispatch/journey/formatter.rb:15
   def initialize(routes); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/journey/formatter.rb:110
+  # pkg:gem/actionpack#lib/action_dispatch/journey/formatter.rb:115
   def clear; end
 
-  # pkg:gem/actionpack#lib/action_dispatch/journey/formatter.rb:114
+  # pkg:gem/actionpack#lib/action_dispatch/journey/formatter.rb:119
   def eager_load!; end
 
   # pkg:gem/actionpack#lib/action_dispatch/journey/formatter.rb:61
@@ -13258,30 +13283,30 @@ class ActionDispatch::Journey::Formatter
 
   private
 
-  # pkg:gem/actionpack#lib/action_dispatch/journey/formatter.rb:214
+  # pkg:gem/actionpack#lib/action_dispatch/journey/formatter.rb:219
   def build_cache; end
 
-  # pkg:gem/actionpack#lib/action_dispatch/journey/formatter.rb:225
+  # pkg:gem/actionpack#lib/action_dispatch/journey/formatter.rb:230
   def cache; end
 
-  # pkg:gem/actionpack#lib/action_dispatch/journey/formatter.rb:120
+  # pkg:gem/actionpack#lib/action_dispatch/journey/formatter.rb:125
   def extract_parameterized_parts(route, options, recall); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/journey/formatter.rb:147
+  # pkg:gem/actionpack#lib/action_dispatch/journey/formatter.rb:152
   def match_route(name, options); end
 
   # Returns an array populated with missing keys if any are present.
   #
-  # pkg:gem/actionpack#lib/action_dispatch/journey/formatter.rb:186
+  # pkg:gem/actionpack#lib/action_dispatch/journey/formatter.rb:191
   def missing_keys(route, parts); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/journey/formatter.rb:143
+  # pkg:gem/actionpack#lib/action_dispatch/journey/formatter.rb:148
   def named_routes; end
 
-  # pkg:gem/actionpack#lib/action_dispatch/journey/formatter.rb:169
+  # pkg:gem/actionpack#lib/action_dispatch/journey/formatter.rb:174
   def non_recursive(cache, options); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/journey/formatter.rb:206
+  # pkg:gem/actionpack#lib/action_dispatch/journey/formatter.rb:211
   def possibles(cache, options, depth = T.unsafe(nil)); end
 end
 
@@ -15041,20 +15066,21 @@ class ActionDispatch::Reloader < ::ActionDispatch::Executor; end
 # middleware assumes that there is at least one proxy sitting around and setting
 # headers with the client's remote IP address. If you don't use a proxy, because
 # you are hosted on e.g. Heroku without SSL, any client can claim to have any IP
-# address by setting the `X-Forwarded-For` header. If you care about that, then
-# you need to explicitly drop or ignore those headers sometime before this
-# middleware runs. Alternatively, remove this middleware to avoid inadvertently
-# relying on it.
+# address by setting the `Forwarded` or `X-Forwarded-For` header. If you care
+# about that, then you need to explicitly drop or ignore those headers sometime
+# before this middleware runs. Alternatively, remove this middleware to avoid
+# inadvertently relying on it.
 #
 # pkg:gem/actionpack#lib/action_dispatch/middleware/remote_ip.rb:33
 class ActionDispatch::RemoteIp
   # Create a new `RemoteIp` middleware instance.
   #
   # The `ip_spoofing_check` option is on by default. When on, an exception is
-  # raised if it looks like the client is trying to lie about its own IP address.
-  # It makes sense to turn off this check on sites aimed at non-IP clients (like
-  # WAP devices), or behind proxies that set headers in an incorrect or confusing
-  # way (like AWS ELB).
+  # raised if it looks like the client is trying to lie about its own IP address,
+  # such as when the request carries conflicting `Forwarded`, `X-Forwarded-For`,
+  # or `Client-Ip` headers. It makes sense to turn off this check on sites aimed
+  # at non-IP clients (like WAP devices), or behind proxies that set headers in
+  # an incorrect or confusing way (like AWS ELB).
   #
   # The `custom_proxies` argument can take an enumerable which will be used
   # instead of `TRUSTED_PROXIES`. Any proxy setup will put the value you want in
@@ -15063,7 +15089,7 @@ class ActionDispatch::RemoteIp
   # `custom_proxies` parameter. That way, the middleware will ignore those IP
   # addresses, and return the one that you want.
   #
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/remote_ip.rb:67
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/remote_ip.rb:68
   def initialize(app, ip_spoofing_check = T.unsafe(nil), custom_proxies = T.unsafe(nil)); end
 
   # Since the IP address may not be needed, we store the object here without
@@ -15071,7 +15097,7 @@ class ActionDispatch::RemoteIp
   # those requests that do need to know the IP, the GetIp#calculate_ip method will
   # calculate the memoized client IP address.
   #
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/remote_ip.rb:95
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/remote_ip.rb:96
   def call(env); end
 
   # pkg:gem/actionpack#lib/action_dispatch/middleware/remote_ip.rb:51
@@ -15085,9 +15111,9 @@ end
 # an actual IP address. If the ActionDispatch::Request#remote_ip method is
 # called, this class will calculate the value and then memoize it.
 #
-# pkg:gem/actionpack#lib/action_dispatch/middleware/remote_ip.rb:104
+# pkg:gem/actionpack#lib/action_dispatch/middleware/remote_ip.rb:105
 class ActionDispatch::RemoteIp::GetIp
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/remote_ip.rb:105
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/remote_ip.rb:114
   def initialize(req, check_ip, proxies); end
 
   # Sort through the various IP address headers, looking for the IP most likely to
@@ -15109,25 +15135,41 @@ class ActionDispatch::RemoteIp::GetIp
   # list of IPs, remove known and trusted proxies, and then take the last address
   # left, which was presumably set by one of those proxies.
   #
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/remote_ip.rb:129
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/remote_ip.rb:138
   def calculate_ip; end
 
   # Memoizes the value returned by #calculate_ip and returns it for
   # ActionDispatch::Request to use.
   #
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/remote_ip.rb:174
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/remote_ip.rb:176
   def to_s; end
 
   private
 
   # pkg:gem/actionpack#lib/action_dispatch/middleware/remote_ip.rb:197
+  def check_ip(client_ips, forwarded_ips); end
+
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/remote_ip.rb:228
   def filter_proxies(ips); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/remote_ip.rb:179
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/remote_ip.rb:181
   def ips_from(header); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/remote_ip.rb:185
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/remote_ip.rb:187
+  def raise_spoofing_error; end
+
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/remote_ip.rb:216
   def sanitize_ips(ips); end
+end
+
+# Parses X-Forwarded-For as Rack does, whatever `Rack::Request.forwarded_priority` says.
+#
+# pkg:gem/actionpack#lib/action_dispatch/middleware/remote_ip.rb:107
+class ActionDispatch::RemoteIp::GetIp::XForwardedForParser < ::Rack::Request
+  private
+
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/remote_ip.rb:109
+  def forwarded_priority; end
 end
 
 # pkg:gem/actionpack#lib/action_dispatch/middleware/remote_ip.rb:34
@@ -16066,7 +16108,7 @@ class ActionDispatch::Response
   include ::ActionDispatch::Http::Cache::Response
   include ::MonitorMixin
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:197
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:198
   def initialize(status = T.unsafe(nil), headers = T.unsafe(nil), body = T.unsafe(nil)); end
 
   # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:89
@@ -16083,33 +16125,33 @@ class ActionDispatch::Response
   # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:108
   def _cache_control=(value); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:446
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:447
   def abort; end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:223
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:224
   def await_commit; end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:229
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:230
   def await_sent; end
 
   # Returns the content of the response as a string. This contains the contents of
   # any calls to `render`.
   #
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:369
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:370
   def body; end
 
   # Allows you to manually set or override the response body.
   #
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:384
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:385
   def body=(body); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:433
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:434
   def body_parts; end
 
   # The charset of the response. HTML wants to know the encoding of the content
   # you're giving them, so we need to send that along.
   #
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:339
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:340
   def charset; end
 
   # Sets the HTTP character set. In case of `nil` parameter it sets the charset to
@@ -16118,26 +16160,26 @@ class ActionDispatch::Response
   #     response.charset = 'utf-16' # => 'utf-16'
   #     response.charset = nil      # => 'utf-8'
   #
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:328
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:329
   def charset=(charset); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:442
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:443
   def close; end
 
   # Returns a string to ensure compatibility with `Net::HTTPResponse`.
   #
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:350
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:351
   def code; end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:233
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:234
   def commit!; end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:257
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:258
   def committed?; end
 
   # Content type of response.
   #
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:308
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:309
   def content_type; end
 
   # Sets the HTTP response's content MIME type. For example, in the controller you
@@ -16153,14 +16195,14 @@ class ActionDispatch::Response
   # character set information will also be included in the content type
   # information.
   #
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:289
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:290
   def content_type=(content_type); end
 
   # Returns the response cookies, converted to a Hash of (name => value) pairs
   #
   #     assert_equal 'AuthorOfNewPage', r.cookies['author']
   #
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:469
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:470
   def cookies; end
 
   # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:102
@@ -16175,16 +16217,16 @@ class ActionDispatch::Response
   # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:103
   def default_headers=(val); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:221
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:222
   def delete_header(key); end
 
   # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:91
   def each(&block); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:219
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:220
   def get_header(key); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:218
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:219
   def has_header?(key); end
 
   # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:87
@@ -16209,7 +16251,7 @@ class ActionDispatch::Response
 
   # Media type of response.
   #
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:313
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:314
   def media_type; end
 
   # Returns the corresponding message for the current HTTP status code:
@@ -16220,15 +16262,15 @@ class ActionDispatch::Response
   #     response.status = 404
   #     response.message # => "Not Found"
   #
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:362
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:363
   def message; end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:464
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:465
   def prepare!; end
 
   # The location header we'll be responding with.
   #
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:440
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:441
   def redirect_url; end
 
   # The request that the response is responding to.
@@ -16241,35 +16283,35 @@ class ActionDispatch::Response
   # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:67
   def request=(_arg0); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:429
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:430
   def reset_body!; end
 
   # The response code of the request.
   #
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:345
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:346
   def response_code; end
 
   # Send the file stored at `path` as the response body.
   #
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:424
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:425
   def send_file(path); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:241
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:242
   def sending!; end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:256
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:257
   def sending?; end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:317
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:318
   def sending_file=(v); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:249
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:250
   def sent!; end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:258
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:259
   def sent?; end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:220
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:221
   def set_header(key, v); end
 
   # The HTTP status code.
@@ -16279,15 +16321,15 @@ class ActionDispatch::Response
 
   # Sets the HTTP status code.
   #
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:273
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:274
   def status=(status); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:365
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:366
   def status_message; end
 
   # The underlying body, as a streamable object.
   #
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:195
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:196
   def stream; end
 
   # Turns the Response into a Rack-compatible array of the status, headers, and
@@ -16295,46 +16337,46 @@ class ActionDispatch::Response
   #
   #     status, headers, body = *response
   #
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:460
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:461
   def to_a; end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:379
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:380
   def write(string); end
 
   private
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:535
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:536
   def assign_default_content_type_and_charset!; end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:513
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:514
   def before_committed; end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:521
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:522
   def before_sending; end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:531
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:532
   def build_buffer(response, body); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:587
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:588
   def handle_no_content!; end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:493
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:494
   def parse_content_type(content_type); end
 
   # Small internal convenience method to get the parsed version of the current
   # content type header.
   #
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:503
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:504
   def parsed_content_type_header; end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:594
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:595
   def rack_response(status, headers); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:507
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:508
   def set_content_type(content_type, charset); end
 
   class << self
-    # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:185
+    # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:186
     def create(status = T.unsafe(nil), headers = T.unsafe(nil), body = T.unsafe(nil), default_headers: T.unsafe(nil)); end
 
     # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:102
@@ -16349,7 +16391,7 @@ class ActionDispatch::Response
     # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:103
     def default_headers=(val); end
 
-    # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:190
+    # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:191
     def merge_default_headers(original, default); end
 
     # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:51
@@ -16362,22 +16404,22 @@ class ActionDispatch::Response::Buffer
   # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:115
   def initialize(response, buf); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:155
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:156
   def <<(string); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:167
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:168
   def abort; end
 
   # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:140
   def body; end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:170
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:171
   def close; end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:175
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:176
   def closed?; end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:157
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:158
   def each(&block); end
 
   # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:124
@@ -16391,7 +16433,7 @@ class ActionDispatch::Response::Buffer
 
   private
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:180
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:181
   def each_chunk(&block); end
 end
 
@@ -16401,37 +16443,37 @@ ActionDispatch::Response::Buffer::BODY_METHODS = T.let(T.unsafe(nil), Hash)
 # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:98
 ActionDispatch::Response::CONTENT_TYPE = T.let(T.unsafe(nil), String)
 
-# pkg:gem/actionpack#lib/action_dispatch/http/response.rb:487
+# pkg:gem/actionpack#lib/action_dispatch/http/response.rb:488
 ActionDispatch::Response::CONTENT_TYPE_PARSER = T.let(T.unsafe(nil), Regexp)
 
-# pkg:gem/actionpack#lib/action_dispatch/http/response.rb:484
+# pkg:gem/actionpack#lib/action_dispatch/http/response.rb:485
 class ActionDispatch::Response::ContentTypeHeader < ::Struct
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:484
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:485
   def charset; end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:484
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:485
   def charset=(_); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:484
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:485
   def mime_type; end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:484
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:485
   def mime_type=(_); end
 
   class << self
-    # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:484
+    # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:485
     def [](*_arg0); end
 
-    # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:484
+    # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:485
     def inspect; end
 
-    # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:484
+    # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:485
     def keyword_init?; end
 
-    # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:484
+    # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:485
     def members; end
 
-    # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:484
+    # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:485
     def new(*_arg0); end
   end
 end
@@ -16440,20 +16482,20 @@ end
 # will usually intercept the response and uses the path directly, so there is no
 # reason to open the file.
 #
-# pkg:gem/actionpack#lib/action_dispatch/http/response.rb:402
+# pkg:gem/actionpack#lib/action_dispatch/http/response.rb:403
 class ActionDispatch::Response::FileBody
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:405
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:406
   def initialize(path); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:409
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:410
   def body; end
 
   # Stream the file's contents if Rack::Sendfile isn't present.
   #
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:414
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:415
   def each; end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:403
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:404
   def to_path; end
 end
 
@@ -16468,40 +16510,40 @@ ActionDispatch::Response::Headers = Rack::Headers
 # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:100
 ActionDispatch::Response::NO_CONTENT_CODES = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/actionpack#lib/action_dispatch/http/response.rb:485
+# pkg:gem/actionpack#lib/action_dispatch/http/response.rb:486
 ActionDispatch::Response::NullContentTypeHeader = T.let(T.unsafe(nil), ActionDispatch::Response::ContentTypeHeader)
 
-# pkg:gem/actionpack#lib/action_dispatch/http/response.rb:543
+# pkg:gem/actionpack#lib/action_dispatch/http/response.rb:544
 class ActionDispatch::Response::RackBody
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:544
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:545
   def initialize(response); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:556
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:557
   def body; end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:578
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:579
   def call(*arguments, &block); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:550
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:551
   def close; end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:574
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:575
   def each(*args, &block); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:562
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:563
   def respond_to?(method, include_private = T.unsafe(nil)); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:548
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:549
   def response; end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:570
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:571
   def to_ary; end
 
-  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:582
+  # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:583
   def to_path; end
 end
 
-# pkg:gem/actionpack#lib/action_dispatch/http/response.rb:560
+# pkg:gem/actionpack#lib/action_dispatch/http/response.rb:561
 ActionDispatch::Response::RackBody::BODY_METHODS = T.let(T.unsafe(nil), Hash)
 
 # pkg:gem/actionpack#lib/action_dispatch/http/response.rb:99
@@ -19815,22 +19857,22 @@ module ActionDispatch::Session
   end
 end
 
-# pkg:gem/actionpack#lib/action_dispatch/middleware/session/abstract_store.rb:97
+# pkg:gem/actionpack#lib/action_dispatch/middleware/session/abstract_store.rb:102
 class ActionDispatch::Session::AbstractSecureStore < ::Rack::Session::Abstract::PersistedSecure
   include ::ActionDispatch::Session::Compatibility
   include ::ActionDispatch::Session::StaleSessionCheck
   include ::ActionDispatch::Session::SessionObject
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/abstract_store.rb:102
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/abstract_store.rb:107
   def generate_sid; end
 
   private
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/abstract_store.rb:107
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/abstract_store.rb:112
   def set_cookie(request, response, cookie); end
 end
 
-# pkg:gem/actionpack#lib/action_dispatch/middleware/session/abstract_store.rb:86
+# pkg:gem/actionpack#lib/action_dispatch/middleware/session/abstract_store.rb:91
 class ActionDispatch::Session::AbstractStore < ::Rack::Session::Abstract::Persisted
   include ::ActionDispatch::Session::Compatibility
   include ::ActionDispatch::Session::StaleSessionCheck
@@ -19838,7 +19880,7 @@ class ActionDispatch::Session::AbstractStore < ::Rack::Session::Abstract::Persis
 
   private
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/abstract_store.rb:92
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/abstract_store.rb:97
   def set_cookie(request, response, cookie); end
 end
 
@@ -19861,54 +19903,72 @@ end
 #
 # pkg:gem/actionpack#lib/action_dispatch/middleware/session/cache_store.rb:26
 class ActionDispatch::Session::CacheStore < ::ActionDispatch::Session::AbstractSecureStore
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/cache_store.rb:27
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/cache_store.rb:29
   def initialize(app, options = T.unsafe(nil)); end
 
   # Remove a session from the cache.
   #
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/cache_store.rb:54
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/cache_store.rb:59
   def delete_session(env, sid, options); end
 
   # Get a session from the cache.
   #
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/cache_store.rb:35
-  def find_session(env, sid); end
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/cache_store.rb:37
+  def find_session(req, sid); end
 
   # Set a session in the cache.
   #
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/cache_store.rb:43
-  def write_session(env, sid, session, options); end
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/cache_store.rb:47
+  def write_session(req, sid, session, options); end
 
   private
 
   # Turn the session id into a cache key.
   #
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/cache_store.rb:62
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/cache_store.rb:67
   def cache_key(id); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/cache_store.rb:70
+  # Writing back a session that another request deleted, such as on logout,
+  # would restore it.
+  #
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/cache_store.rb:77
+  def destroyed_since_loaded?(req, sid); end
+
+  # The request-local cache still holds the entry this request loaded, so
+  # a lookup through it cannot see a delete made by another request.
+  #
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/cache_store.rb:85
+  def exist_in_backend?(key); end
+
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/cache_store.rb:93
   def generate_sid; end
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/cache_store.rb:66
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/cache_store.rb:71
   def get_session_with_fallback(sid); end
 end
 
+# pkg:gem/actionpack#lib/action_dispatch/middleware/session/cache_store.rb:27
+ActionDispatch::Session::CacheStore::LOADED_SESSION_ID = T.let(T.unsafe(nil), String)
+
 # pkg:gem/actionpack#lib/action_dispatch/middleware/session/abstract_store.rb:22
 module ActionDispatch::Session::Compatibility
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/abstract_store.rb:23
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/abstract_store.rb:25
   def initialize(app, options = T.unsafe(nil)); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/abstract_store.rb:28
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/abstract_store.rb:33
   def generate_sid; end
 
   private
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/abstract_store.rb:35
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/abstract_store.rb:40
   def initialize_sid; end
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/abstract_store.rb:40
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/abstract_store.rb:45
   def make_request(env); end
 end
+
+# pkg:gem/actionpack#lib/action_dispatch/middleware/session/abstract_store.rb:23
+ActionDispatch::Session::Compatibility::DEFAULT_SAME_SITE = T.let(T.unsafe(nil), Proc)
 
 # # Action Dispatch Session CookieStore
 #
@@ -19954,41 +20014,38 @@ end
 #
 # pkg:gem/actionpack#lib/action_dispatch/middleware/session/cookie_store.rb:52
 class ActionDispatch::Session::CookieStore < ::ActionDispatch::Session::AbstractSecureStore
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/cookie_store.rb:64
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/cookie_store.rb:62
   def initialize(app, options = T.unsafe(nil)); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/cookie_store.rb:70
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/cookie_store.rb:67
   def delete_session(req, session_id, options); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/cookie_store.rb:77
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/cookie_store.rb:74
   def load_session(req); end
 
   private
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/cookie_store.rb:124
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/cookie_store.rb:121
   def cookie_jar(request); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/cookie_store.rb:86
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/cookie_store.rb:83
   def extract_session_id(req); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/cookie_store.rb:120
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/cookie_store.rb:117
   def get_cookie(req); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/cookie_store.rb:105
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/cookie_store.rb:102
   def persistent_session_id!(data, sid = T.unsafe(nil)); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/cookie_store.rb:116
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/cookie_store.rb:113
   def set_cookie(request, session_id, cookie); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/cookie_store.rb:93
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/cookie_store.rb:90
   def unpacked_cookie_data(req); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/cookie_store.rb:111
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/cookie_store.rb:108
   def write_session(req, sid, session_data, options); end
 end
-
-# pkg:gem/actionpack#lib/action_dispatch/middleware/session/cookie_store.rb:62
-ActionDispatch::Session::CookieStore::DEFAULT_SAME_SITE = T.let(T.unsafe(nil), Proc)
 
 # pkg:gem/actionpack#lib/action_dispatch/middleware/session/cookie_store.rb:53
 class ActionDispatch::Session::CookieStore::SessionId
@@ -19999,15 +20056,15 @@ class ActionDispatch::Session::CookieStore::SessionId
   def cookie_value; end
 end
 
-# pkg:gem/actionpack#lib/action_dispatch/middleware/session/abstract_store.rb:71
+# pkg:gem/actionpack#lib/action_dispatch/middleware/session/abstract_store.rb:76
 module ActionDispatch::Session::SessionObject
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/abstract_store.rb:72
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/abstract_store.rb:77
   def commit_session(req, res); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/abstract_store.rb:81
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/abstract_store.rb:86
   def loaded_session?(session); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/abstract_store.rb:77
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/abstract_store.rb:82
   def prepare_session(req); end
 end
 
@@ -20017,15 +20074,15 @@ class ActionDispatch::Session::SessionRestoreError < ::StandardError
   def initialize; end
 end
 
-# pkg:gem/actionpack#lib/action_dispatch/middleware/session/abstract_store.rb:45
+# pkg:gem/actionpack#lib/action_dispatch/middleware/session/abstract_store.rb:50
 module ActionDispatch::Session::StaleSessionCheck
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/abstract_store.rb:50
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/abstract_store.rb:55
   def extract_session_id(env); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/abstract_store.rb:46
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/abstract_store.rb:51
   def load_session(env); end
 
-  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/abstract_store.rb:54
+  # pkg:gem/actionpack#lib/action_dispatch/middleware/session/abstract_store.rb:59
   def stale_session_check!; end
 end
 
@@ -20293,7 +20350,7 @@ ActionPack::VERSION::MAJOR = T.let(T.unsafe(nil), Integer)
 ActionPack::VERSION::MINOR = T.let(T.unsafe(nil), Integer)
 
 # pkg:gem/actionpack#lib/action_pack/gem_version.rb:15
-ActionPack::VERSION::PRE = T.let(T.unsafe(nil), T.untyped)
+ActionPack::VERSION::PRE = T.let(T.unsafe(nil), String)
 
 # pkg:gem/actionpack#lib/action_pack/gem_version.rb:17
 ActionPack::VERSION::STRING = T.let(T.unsafe(nil), String)
