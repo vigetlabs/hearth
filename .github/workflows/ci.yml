@@ -24,6 +24,9 @@ jobs:
           working-directory: api
           bundler-cache: true
 
+      - name: Audit gems for known security vulnerabilities
+        run: bin/bundler-audit check --update
+
       - name: Lint code for consistent style
         run: bin/rubocop -f github
 
